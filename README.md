@@ -2,12 +2,23 @@
 
 Native Android infrared controller for the PixMob LED wristband, developed using AI under human technical guidance and verification.
 
+## How it all started
+
+I went to a Muse concert where everyone in the audience was given an LED wristband. During the concert, these wristbands lit up in different colors, turning the audience into part of the light show.
+
+I took mine home and discovered that it was a PixMob wristband. Being curious about the technology behind it, I opened it up to see how it worked.
+
+Could I control the wristband myself using an Android smartphone equipped with an infrared transmitter?
+
+That question was the starting point for this project.
+
 <img src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Imagine_Dragons_at_LoveLoud_2018_%2843364933195%29.jpg" alt="Illuminated concert audience at Imagine Dragons, LoveLoud 2018" width="500">
 
 *Imagine Dragons performing at LoveLoud 2018. Photograph by [Ben P L](https://commons.wikimedia.org/wiki/File:Imagine_Dragons_at_LoveLoud_2018_(43364933195).jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). Unmodified image, displayed at reduced size.*
 
 ## Table of contents
 
+- [How it all started](#how-it-all-started)
 - [About the project](#about-the-project)
 - [Hardware](#hardware)
 - [Architecture and features](#architecture-and-features)
