@@ -62,9 +62,9 @@ On November 30, 2026, the application successfully controlled two PixMob X2 Gen 
 
 | Red | Green |
 | --- | --- |
-| ![Red](red.jpg) | ![Green](green.jpg) |
+| ![Red](Red.jpg) | ![Green](Green.jpg) |
 | **Blue** | **White** |
-| ![Blue](blue.jpg) | ![White](white.jpg) |
+| ![Blue](Blue.jpg) | ![White](White.jpg) |
 
 *Photographs by the author, showing both wristbands responding to the color commands.*
 
