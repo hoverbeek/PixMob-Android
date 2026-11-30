@@ -65,9 +65,18 @@ adb logcat -s PixMob
 
 ## AI-assisted development
 
-AI is used to develop the application code, architecture, test procedures and documentation, under human technical guidance. The infrared protocol and timing data build on existing community reverse-engineering work rather than an independent reconstruction of the original firmware.
+This project is also an experiment in AI-driven software development. Like the two HP-35 projects, the application code is developed using AI (ChatGPT), under human technical guidance and verification.
 
-Physical hardware verification is essential to establish whether the smartphone can reproduce the required infrared signals.
+AI is used throughout the development lifecycle: requirements, architecture, implementation, debugging, test procedures, refactoring and documentation. The human developer defines the objectives, makes technical decisions, examines the physical hardware and validates the results on the actual devices.
+
+The infrared protocol and timing data build on existing community reverse-engineering work; these are not claimed as original AI-generated discoveries.
+
+The objective is to explore how far AI can take a software project from an initial idea to a working application interacting with real hardware. Successful compilation and physical hardware testing remain essential; AI-generated code is not assumed to be correct without verification.
+
+Related AI-developed projects:
+
+- [HP35_esp32](https://github.com/hoverbeek/HP35_esp32) — clean-room reimplementation of the HP-35 calculator.
+- [HP35_USING_ORIGINAL_ROM](https://github.com/hoverbeek/HP35_USING_ORIGINAL_ROM) — emulator executing the original HP-35 ROM microcode.
 
 ## References
 
