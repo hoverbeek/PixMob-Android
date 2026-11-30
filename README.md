@@ -29,6 +29,7 @@ That question was the starting point for this project.
 - [Version history](#version-history)
   - [0.1 — Initial infrared proof of concept](#01--initial-infrared-proof-of-concept)
   - [0.2 — Photo mode](#02--photo-mode)
+- [Proposed future versions](#proposed-future-versions)
 
 ## About the project
 
@@ -155,3 +156,47 @@ An explicit OFF command, arbitrary RGB selection, brightness control, fading and
 - Continuous illumination and reliability remain experimental.
 
 Version branches: [feature/v0.1-ir-proof-of-concept](https://github.com/hoverbeek/PixMob-Android/tree/feature/v0.1-ir-proof-of-concept) and [feature/v0.2-photo-mode](https://github.com/hoverbeek/PixMob-Android/tree/feature/v0.2-photo-mode).
+
+## Proposed future versions
+
+The roadmap prioritizes reliable infrared communication and protocol research before advanced lighting effects and UI refinement. These are proposed milestones, not implemented features or confirmed hardware capabilities.
+
+| Version | Proposed feature | Objective |
+| --- | --- | --- |
+| 0.3 | Transmission diagnostics | Investigate intermittent loss of responsiveness |
+| 0.4 | Protocol explorer | Discover additional commands |
+| 0.5 | RGB color control | Select arbitrary colors |
+| 0.6 | Brightness and duration | Control intensity and illumination time |
+| 0.7 | Lighting effects | Fading, pulsing and flashing |
+| 0.8 | Sequence editor | Create programmable light shows |
+| 0.9 | Music synchronization | Synchronize wristbands to music |
+| 1.0 | Stable release | Polished, documented Android application |
+
+### 0.3 — Transmission diagnostics
+
+- Adjustable retransmission interval and test duration.
+- Transmission counters, timestamps, execution times and exception logging.
+- Investigate whether intermittent failures originate in the phone's IR transmitter or the wristbands.
+
+Proposed branch: `feature/v0.3-transmission-diagnostics`.
+
+### 0.4 — Protocol explorer
+
+- Hexadecimal command editor and raw pulse timing editor.
+- Adjustable carrier frequency, saved commands and detailed packet logging.
+- JSON-based command definitions to allow experiments without recompiling the application.
+
+### 0.5 — RGB color control
+
+Investigate the protocol's color encoding and supported color resolution. Provide RGB sliders and a color preview if arbitrary color selection is supported.
+
+### Further research
+
+- Independent control of the two RGB LEDs inside each wristband.
+- Individual wristband and group addressing.
+- Native fade and transition commands.
+- Persistent illumination and explicit OFF commands.
+- Synchronization of multiple wristbands.
+- Reproduction of concert-style lighting effects.
+
+The feasibility of these features depends on protocol research and physical hardware validation. Version development will take place in descriptive feature branches, with merging into main after successful testing and approval.
