@@ -21,12 +21,14 @@ That question was the starting point for this project.
 - [How it all started](#how-it-all-started)
 - [About the project](#about-the-project)
 - [Hardware](#hardware)
+- [Hardware validation](#hardware-validation)
 - [Architecture and features](#architecture-and-features)
 - [Build and installation](#build-and-installation)
 - [AI-assisted development](#ai-assisted-development)
 - [References](#references)
 - [Version history](#version-history)
   - [0.1 — Initial infrared proof of concept](#01--initial-infrared-proof-of-concept)
+  - [0.2 — Photo mode](#02--photo-mode)
 
 ## About the project
 
@@ -53,6 +55,22 @@ The initial target is a PixMob X2 Gen 3 wristband obtained at a Muse concert.
 | Wristband batteries | 2 × CR2032 |
 
 Physical inspection of the wristband revealed two RGB LEDs, an infrared receiver and a small controller PCB. The reverse side contains the battery contacts. No modification of the wristband is required for the intended experiments.
+
+## Hardware validation
+
+On November 30, 2026, the application successfully controlled two PixMob X2 Gen 3 wristbands using the Redmi 15's built-in infrared transmitter. All four preset colors were demonstrated without modifying the wristbands.
+
+| Red | Green |
+| --- | --- |
+| ![Red](20261130_021328.jpg) | ![Green](20261130_021338.jpg) |
+| **Blue** | **White** |
+| ![Blue](20261130_021345.jpg) | ![White](20261130_021400%280%29.jpg) |
+
+*Photographs by the author, showing both wristbands responding to the color commands.*
+
+### Known issue
+
+Both wristbands temporarily stopped responding during testing and recovered after a period of rest. The cause is not yet established; continuous illumination and retransmission timing require further investigation.
 
 ## Architecture and features
 
@@ -126,6 +144,14 @@ The purpose of this version is to establish whether the Redmi 15 can directly co
 5. Repeat with green, blue and white, recording the actual wristband response.
 6. Compare observed behavior with the transmission log.
 
-**Status:** Initial source code committed; not yet compiled or tested on physical hardware. The preset timings and compatibility with this wristband revision remain experimental.
+**Status:** Successfully compiled, installed and tested on physical hardware. All four preset colors demonstrated; intermittent responsiveness remains under investigation.
 
 An explicit OFF command, arbitrary RGB selection, brightness control, fading and programmable sequences are deferred to later versions. No APK or formal GitHub release is currently provided.
+
+### 0.2 — Photo mode
+
+- Optional 30-second repeated color transmission with a 250 ms delay between transmissions.
+- Stop repeating button and cancellation when selecting another color.
+- Continuous illumination and reliability remain experimental.
+
+Version branches: [v0.1](https://github.com/hoverbeek/PixMob-Android/tree/v0.1) and [v0.2](https://github.com/hoverbeek/PixMob-Android/tree/v0.2).
