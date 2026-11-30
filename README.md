@@ -2,6 +2,10 @@
 
 Native Android infrared controller for the PixMob LED wristband, developed using AI under human technical guidance and verification.
 
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Imagine_Dragons_at_LoveLoud_2018_%2843364933195%29.jpg" alt="Illuminated concert audience at Imagine Dragons, LoveLoud 2018" width="500">
+
+*Imagine Dragons performing at LoveLoud 2018. Photograph by [Ben P L](https://commons.wikimedia.org/wiki/File:Imagine_Dragons_at_LoveLoud_2018_(43364933195).jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). Unmodified image, displayed at reduced size.*
+
 ## Table of contents
 
 - [About the project](#about-the-project)
@@ -22,6 +26,11 @@ This project explores the reuse of PixMob wristbands outside their original conc
 The initial target is a PixMob X2 Gen 3 wristband obtained at a Muse concert.
 
 ## Hardware
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/54/PixMob_PCB_and_case%2C_used_in_Zurich_2024.jpg" alt="PixMob wristband circuit board and case from Zurich 2024" width="260">
+
+*PixMob wristband circuit board and case from the Taylor Swift concert in Zurich, July 2024. Photograph by [Dodo von den Bergen](https://commons.wikimedia.org/wiki/File:PixMob_PCB_and_case,_used_in_Zurich_2024.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Unmodified image, displayed at reduced size. Reference hardware, not necessarily the exact PCB revision used in this project.*
+
 
 | Component | Specification |
 | --- | --- |
