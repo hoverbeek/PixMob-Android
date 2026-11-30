@@ -1,6 +1,102 @@
-# PixMob-Android
-Native Android infrared controller for the PixMob LED wristband
+# PixMob-Android — Infrared LED wristband controller
 
-## Version 0.1
-Experimental native Java Android project, no network permissions or dependencies. Open this folder in Android Studio with JDK 17, SDK 35 and Gradle 8.9 (install/select local Gradle distribution if prompted; wrapper not included). Enable USB debugging on the Redmi, select it in Android Studio and Run. Aim at wristband from 10–30 cm. Try red twice. `adb logcat -s PixMob` shows transmissions. Successful API return does not confirm reception. Color commands are temporary effects; explicit OFF deferred. Target SDK 28 chosen for simple prototype UI compatibility; compile SDK 35.
-Timing data from https://github.com/danielweidman/pixmob-ir-reverse-engineering/issues/10 (April 2023 community Pronto codes). Hardware reference https://github.com/jamesw343/PixMob_IR . No Android SDK available in creation environment: not compiled or hardware-tested.
+Native Android infrared controller for the PixMob LED wristband, developed using AI under human technical guidance and verification.
+
+## Table of contents
+
+- [About the project](#about-the-project)
+- [Hardware](#hardware)
+- [Architecture and features](#architecture-and-features)
+- [Build and installation](#build-and-installation)
+- [AI-assisted development](#ai-assisted-development)
+- [References](#references)
+- [Version history](#version-history)
+  - [0.1 — Initial infrared proof of concept](#01--initial-infrared-proof-of-concept)
+
+## About the project
+
+Can a smartphone with a built-in infrared transmitter control the LED wristbands used at concerts, without modifying the wristband or adding external hardware?
+
+This project explores the reuse of PixMob wristbands outside their original concert environment. Potential applications include interactive games, lighting installations and programmable visual effects.
+
+The initial target is a PixMob X2 Gen 3 wristband obtained at a Muse concert.
+
+## Hardware
+
+| Component | Specification |
+| --- | --- |
+| Smartphone | Xiaomi Redmi 15 4G, Snapdragon 685 |
+| Wristband | PixMob X2 Gen 3 |
+| PCB revision | PALM V2.6r1 (20230629) |
+| Communication | Infrared |
+| Target carrier frequency | 38 kHz |
+| Wristband batteries | 2 × CR2032 |
+
+Physical inspection of the wristband revealed two RGB LEDs, an infrared receiver and a small controller PCB. The reverse side contains the battery contacts. No modification of the wristband is required for the intended experiments.
+
+## Architecture and features
+
+- Native Android application written in Java.
+- Android ConsumerIrManager API for transmitting custom infrared pulse sequences.
+- Detection of the phone's infrared emitter and reporting of supported carrier frequency ranges.
+- Four preset color-flash commands based on published community timing data.
+- Optional repeated transmission to attempt to wake a sleeping wristband.
+- Transmission diagnostics in the application and Android logcat.
+- No external libraries, network permissions or additional transmitter hardware.
+
+Communication is unidirectional. A successful Android API call does not establish that the wristband received or understood a command.
+
+## Build and installation
+
+Requirements: JDK 17, Android SDK 35, Android Gradle Plugin 8.7.3 and Gradle 8.9. The prototype targets Android SDK 28. A Gradle wrapper is not yet included.
+
+Open the repository in VS Code or Android Studio. With Java, Gradle and the Android SDK configured, build from the repository root:
+
+```powershell
+gradle assembleDebug
+```
+
+Enable USB debugging on the Redmi and connect it to the computer. Install and monitor the application using ADB:
+
+```powershell
+adb install -r app\build\outputs\apk\debug\app-debug.apk
+adb logcat -s PixMob
+```
+
+## AI-assisted development
+
+AI is used to develop the application code, architecture, test procedures and documentation, under human technical guidance. The infrared protocol and timing data build on existing community reverse-engineering work rather than an independent reconstruction of the original firmware.
+
+Physical hardware verification is essential to establish whether the smartphone can reproduce the required infrared signals.
+
+## References
+
+- [PixMob IR reverse engineering by Daniel Weidman and contributors](https://github.com/danielweidman/pixmob-ir-reverse-engineering) — protocol experiments and community timing data ([issue #10](https://github.com/danielweidman/pixmob-ir-reverse-engineering/issues/10)).
+- [PixMob IR by James](https://github.com/jamesw343/PixMob_IR) — hardware and firmware reverse engineering.
+- [Android ConsumerIrManager](https://developer.android.com/reference/android/hardware/ConsumerIrManager) — native infrared transmission API.
+
+## Version history
+
+### 0.1 — Initial infrared proof of concept
+
+The purpose of this version is to establish whether the Redmi 15 can directly control the PixMob X2 Gen 3 wristband.
+
+- Display the application version and infrared hardware detection result.
+- Report the carrier frequency ranges supported by the phone.
+- Provide RED FLASH, GREEN FLASH, BLUE FLASH and WHITE FLASH buttons.
+- Convert preset hexadecimal timing values into alternating infrared pulse and pause durations and transmit at 38 kHz.
+- Optionally send each command twice to attempt to wake the wristband.
+- Log transmission results and exceptions for debugging.
+
+#### Suggested hardware test
+
+1. Install and launch the application on the Redmi 15 4G.
+2. Verify that an infrared emitter is detected and that 38 kHz is supported.
+3. Aim the top of the phone at the wristband from approximately 10–30 cm.
+4. Enable repeated transmission and press RED FLASH.
+5. Repeat with green, blue and white, recording the actual wristband response.
+6. Compare observed behavior with the transmission log.
+
+**Status:** Initial source code committed; not yet compiled or tested on physical hardware. The preset timings and compatibility with this wristband revision remain experimental.
+
+An explicit OFF command, arbitrary RGB selection, brightness control, fading and programmable sequences are deferred to later versions. No APK or formal GitHub release is currently provided.
