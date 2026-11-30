@@ -154,4 +154,4 @@ An explicit OFF command, arbitrary RGB selection, brightness control, fading and
 - Stop repeating button and cancellation when selecting another color.
 - Continuous illumination and reliability remain experimental.
 
-Version branches: [v0.1](https://github.com/hoverbeek/PixMob-Android/tree/v0.1) and [v0.2](https://github.com/hoverbeek/PixMob-Android/tree/v0.2).
+Version branches: [feature/v0.1-ir-proof-of-concept](https://github.com/hoverbeek/PixMob-Android/tree/feature/v0.1-ir-proof-of-concept) and [feature/v0.2-photo-mode](https://github.com/hoverbeek/PixMob-Android/tree/feature/v0.2-photo-mode).
