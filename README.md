@@ -29,6 +29,7 @@ That question was the starting point for this project.
 - [Version history](#version-history)
   - [0.1 — Initial infrared proof of concept](#01--initial-infrared-proof-of-concept)
   - [0.2 — Photo mode](#02--photo-mode)
+  - [0.3 — Transmission diagnostics](#03--transmission-diagnostics)
 - [Proposed future versions](#proposed-future-versions)
 
 ## About the project
@@ -157,13 +158,36 @@ An explicit OFF command, arbitrary RGB selection, brightness control, fading and
 
 Version branches: [feature/v0.1-ir-proof-of-concept](https://github.com/hoverbeek/PixMob-Android/tree/feature/v0.1-ir-proof-of-concept) and [feature/v0.2-photo-mode](https://github.com/hoverbeek/PixMob-Android/tree/feature/v0.2-photo-mode).
 
+### 0.3 — Transmission diagnostics
+
+- Timed test mode with adjustable delay (100–2,000 ms, default 500 ms) and duration (1–60 s, default 10 s).
+- Per-test attempted, returned and error counters; mean and maximum API call duration.
+- Timestamped per-packet logs, packet duration, test settings and final summary in logcat.
+- Stop and clear controls, automatic cancellation when switching colors, and screen kept awake during tests.
+- Original four color packets and 38 kHz carrier retained. Optional initial double transmission retained.
+- A returned API call is not proof of physical IR emission or reception.
+
+#### Suggested hardware test
+
+1. With timed mode disabled, verify all four colors.
+2. Enable timed mode, disable initial double transmission, and test one color for 10 seconds at 1,000 ms delay.
+3. Repeat at 500 ms and then 250 ms, allowing recovery between tests if needed.
+4. Note the time of any loss of response and whether both wristbands are affected.
+5. Compare observations with logcat. Stop if responsiveness fails; do not repeatedly stress the hardware.
+
+```powershell
+adb logcat -c
+adb logcat -v threadtime -s PixMob | Tee-Object -FilePath pixmob-v03.txt
+```
+
+**Status:** Implemented on [feature/v0.3-transmission-diagnostics](https://github.com/hoverbeek/PixMob-Android/tree/feature/v0.3-transmission-diagnostics); compilation and physical testing pending.
+
 ## Proposed future versions
 
 The roadmap prioritizes reliable infrared communication and protocol research before advanced lighting effects and UI refinement. These are proposed milestones, not implemented features or confirmed hardware capabilities.
 
 | Version | Proposed feature | Objective |
 | --- | --- | --- |
-| 0.3 | Transmission diagnostics | Investigate intermittent loss of responsiveness |
 | 0.4 | Protocol explorer | Discover additional commands |
 | 0.5 | RGB color control | Select arbitrary colors |
 | 0.6 | Brightness and duration | Control intensity and illumination time |
@@ -171,14 +195,6 @@ The roadmap prioritizes reliable infrared communication and protocol research be
 | 0.8 | Sequence editor | Create programmable light shows |
 | 0.9 | Music synchronization | Synchronize wristbands to music |
 | 1.0 | Stable release | Polished, documented Android application |
-
-### 0.3 — Transmission diagnostics
-
-- Adjustable retransmission interval and test duration.
-- Transmission counters, timestamps, execution times and exception logging.
-- Investigate whether intermittent failures originate in the phone's IR transmitter or the wristbands.
-
-Proposed branch: `feature/v0.3-transmission-diagnostics`.
 
 ### 0.4 — Protocol explorer
 
