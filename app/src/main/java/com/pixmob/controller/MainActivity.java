@@ -19,7 +19,7 @@ public class MainActivity extends Activity {
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final AtomicInteger generation = new AtomicInteger();
     private boolean repeat = true, photoMode = false;
-    private int delayMs = 500, durationSec = 10;
+    private int delayMs = 100, durationSec = 10;
     private boolean destroyed;
     // Community Pronto timing data: danielweidman/pixmob-ir-reverse-engineering issue #10.
     private static final String[] DATA = {
@@ -38,7 +38,7 @@ public class MainActivity extends Activity {
         scroll.addView(root);
         setContentView(scroll);
         TextView title = new TextView(this);
-        title.setText("PixMob Controller v0.3");
+        title.setText("PixMob Controller v0.4");
         title.setTextSize(26);
         root.addView(title);
         boolean ready = ir != null && ir.hasIrEmitter();
@@ -62,7 +62,7 @@ public class MainActivity extends Activity {
         photo.setText("Photo / timed test mode");
         photo.setOnCheckedChangeListener((b,c)->{photoMode=c; if(!c)stop();});
         root.addView(photo);
-        addSlider(root,"Delay after each transmission",100,2000,50,500," ms",v->delayMs=v);
+        addSlider(root,"Delay after each transmission",0,2000,5,100," ms",v->delayMs=v);
         addSlider(root,"Test duration",1,60,1,10," s",v->durationSec=v);
         String[] names={"Red","Green","Blue","White"};
         int[] colors={0xffbb2233,0xff168044,0xff234fbb,0xffeeeeee};
@@ -76,6 +76,7 @@ public class MainActivity extends Activity {
             b.setOnClickListener(v->send(names[index],DATA[index]));
             root.addView(b);
         }
+        addExplorer(root,ready,names);
         Button stop=new Button(this);
         stop.setText("Stop repeating");
         stop.setOnClickListener(v->stop());
@@ -93,6 +94,72 @@ public class MainActivity extends Activity {
         log=new TextView(this);
         log.setTextIsSelectable(true);
         root.addView(log);
+    }
+
+
+    private int[] decode(String data,boolean raw){
+        String[] words=data.trim().split("[\\s,]+");
+        if(words.length<2 || words.length%2!=0 || words.length>4096)
+            throw new IllegalArgumentException("Expected an even number of 2–4096 mark/space values");
+        int[] pulses=new int[words.length];
+        long total=0;
+        for(int i=0;i<words.length;i++){
+            int n=Integer.parseInt(words[i],raw?10:16);
+            long us=raw?n:Math.round(n*109*0.241246);
+            if(us<=0 || us>2000000)throw new IllegalArgumentException("Invalid pulse duration");
+            total+=us;
+            if(total>2000000)throw new IllegalArgumentException("Packet exceeds 2 seconds");
+            pulses[i]=(int)us;
+        }
+        return pulses;
+    }
+    private String encodeRaw(int[] pulses){
+        StringBuilder s=new StringBuilder();
+        for(int p:pulses){if(s.length()>0)s.append(' ');s.append(p);}
+        return s.toString();
+    }
+    private EditText field(LinearLayout root,String hint,String value){
+        EditText e=new EditText(this);e.setHint(hint);e.setText(value);root.addView(e);return e;
+    }
+    private void addExplorer(LinearLayout root,boolean ready,String[] names){
+        TextView heading=new TextView(this);heading.setText("Protocol explorer");heading.setTextSize(22);root.addView(heading);
+        TextView note=new TextView(this);note.setText("HEX = timing words (Pronto divisor 006D), not a full Pronto header. Raw = alternating mark/space microseconds. Custom commands use the test settings above.");root.addView(note);
+        Spinner preset=new Spinner(this);
+        preset.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,names));root.addView(preset);
+        EditText name=field(root,"Command name","Red");
+        EditText carrier=field(root,"Carrier Hz","38000");carrier.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        CheckBox raw=new CheckBox(this);raw.setText("Raw microseconds (unchecked = HEX timing words)");root.addView(raw);
+        EditText data=field(root,"Timing words",DATA[0]);data.setMinLines(3);
+        Button load=new Button(this);load.setText("Load preset");root.addView(load);
+        load.setOnClickListener(v->{int i=preset.getSelectedItemPosition();name.setText(names[i]);carrier.setText("38000");data.setText(raw.isChecked()?encodeRaw(decode(DATA[i],false)):DATA[i]);});
+        Button convert=new Button(this);convert.setText("Convert HEX to raw");root.addView(convert);
+        convert.setOnClickListener(v->{try{if(!raw.isChecked()){data.setText(encodeRaw(decode(data.getText().toString(),false)));raw.setChecked(true);}}catch(Exception e){Toast.makeText(this,e.getMessage(),Toast.LENGTH_LONG).show();}});
+        Button tx=new Button(this);tx.setText("Transmit custom command");tx.setEnabled(ready);root.addView(tx);
+        tx.setOnClickListener(v->{try{
+            int hz=Integer.parseInt(carrier.getText().toString().trim());
+            if(hz<=0)throw new IllegalArgumentException("Invalid carrier");
+            ConsumerIrManager.CarrierFrequencyRange[] ranges=ir.getCarrierFrequencies();
+            if(ranges!=null && ranges.length>0){boolean supported=false;for(ConsumerIrManager.CarrierFrequencyRange range:ranges)if(hz>=range.getMinFrequency() && hz<=range.getMaxFrequency())supported=true;if(!supported)throw new IllegalArgumentException("Unsupported carrier");}
+            sendPulses(name.getText().toString(),decode(data.getText().toString(),raw.isChecked()),hz);
+        }catch(Exception e){Toast.makeText(this,e.getMessage(),Toast.LENGTH_LONG).show();}});
+        android.content.SharedPreferences prefs=getSharedPreferences("commands",MODE_PRIVATE);
+        Button save=new Button(this);save.setText("Save command");root.addView(save);
+        EditText json=field(root,"JSON import/export","");json.setMinLines(3);
+        save.setOnClickListener(v->{try{
+            String key=name.getText().toString().trim();if(key.isEmpty())throw new IllegalArgumentException("Name required");
+            decode(data.getText().toString(),raw.isChecked());
+            int hz=Integer.parseInt(carrier.getText().toString());if(hz<=0)throw new IllegalArgumentException("Invalid carrier");
+            org.json.JSONObject o=new org.json.JSONObject();o.put("name",key);o.put("carrier",hz);o.put("raw",raw.isChecked());o.put("data",data.getText().toString());
+            prefs.edit().putString(key,o.toString()).apply();json.setText(o.toString(2));
+        }catch(Exception e){Toast.makeText(this,e.getMessage(),Toast.LENGTH_LONG).show();}});
+        Button saved=new Button(this);saved.setText("Load saved command");root.addView(saved);
+        saved.setOnClickListener(v->{String[] keys=prefs.getAll().keySet().toArray(new String[0]);java.util.Arrays.sort(keys);new android.app.AlertDialog.Builder(this).setTitle("Saved commands").setItems(keys,(d,i)->{json.setText(prefs.getString(keys[i],""));}).show();});
+        Button imp=new Button(this);imp.setText("Load JSON into editor");root.addView(imp);
+        imp.setOnClickListener(v->{try{
+            org.json.JSONObject o=new org.json.JSONObject(json.getText().toString());String n=o.getString("name"),d=o.getString("data");int hz=o.getInt("carrier");boolean isRaw=o.getBoolean("raw");
+            decode(d,isRaw);if(hz<=0)throw new IllegalArgumentException("Invalid carrier");
+            name.setText(n);carrier.setText(Integer.toString(hz));raw.setChecked(isRaw);data.setText(d);
+        }catch(Exception e){Toast.makeText(this,e.getMessage(),Toast.LENGTH_LONG).show();}});
     }
 
     private interface IntSetting { void set(int value); }
@@ -133,6 +200,10 @@ public class MainActivity extends Activity {
     }
 
     private void send(String name,String data){
+        sendPulses(name,decode(data,false),38000);
+    }
+
+    private void sendPulses(String name,int[] pulses,int carrier){
         final boolean twice=repeat, hold=photoMode;
         final int delay=delayMs, seconds=durationSec, token=generation.incrementAndGet();
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -143,14 +214,9 @@ public class MainActivity extends Activity {
             long totalNs=0, maxNs=0;
             long start=SystemClock.elapsedRealtime();
             try {
-                String[] words=data.split(" ");
-                int[] pulses=new int[words.length];
                 int packetUs=0;
-                for(int i=0;i<words.length;i++){
-                    pulses[i]=(int)Math.round(Integer.parseInt(words[i],16)*109*0.241246);
-                    packetUs+=pulses[i];
-                }
-                report(token,"Test "+token+" START "+name+" carrier=38000 packet_us="+packetUs+" timed="+hold+" delay_ms="+delay+" duration_s="+seconds+" wake_twice="+twice);
+                for(int pulse:pulses)packetUs+=pulse;
+                report(token,"Test "+token+" START "+name+" carrier="+carrier+" packet_us="+packetUs+" timed="+hold+" delay_ms="+delay+" duration_s="+seconds+" wake_twice="+twice);
                 long deadline=start+seconds*1000L;
                 while(token==generation.get() && !Thread.currentThread().isInterrupted()){
                     if(attempted>0 && hold && SystemClock.elapsedRealtime()>=deadline)break;
@@ -158,7 +224,7 @@ public class MainActivity extends Activity {
                     attempted++;
                     long t=SystemClock.elapsedRealtimeNanos();
                     try {
-                        ir.transmit(38000,pulses);
+                        ir.transmit(carrier,pulses);
                         long ns=SystemClock.elapsedRealtimeNanos()-t;
                         returned++;
                         totalNs+=ns;
