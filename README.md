@@ -12,9 +12,9 @@ Could I control the wristband myself using an Android smartphone equipped with a
 
 That question was the starting point for this project.
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/8/8b/Imagine_Dragons_at_LoveLoud_2018_%2843364933195%29.jpg" alt="Illuminated concert audience at Imagine Dragons, LoveLoud 2018" width="500">
+![PixMob wristbands at the Muse concert](PixMobMuseConcertAmsterdam29112026.jpg)
 
-*Imagine Dragons performing at LoveLoud 2018. Photograph by [Ben P L](https://commons.wikimedia.org/wiki/File:Imagine_Dragons_at_LoveLoud_2018_(43364933195).jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). Unmodified image, displayed at reduced size.*
+*PixMob LED wristbands illuminating the audience during the Muse concert in Amsterdam, November 29, 2026. Photograph by the author.*
 
 ## Table of contents
 
