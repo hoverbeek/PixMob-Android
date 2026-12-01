@@ -24,6 +24,10 @@ That question was the starting point for this project.
 - [Hardware validation](#hardware-validation)
 - [Architecture and features](#architecture-and-features)
 - [Build and installation](#build-and-installation)
+  - [Install Android Studio](#2-install-android-studio)
+  - [Build and install using Android Studio](#7-build-and-install-using-android-studio)
+  - [Command-line alternative](#9-alternative-build-and-install-from-the-command-line)
+  - [Troubleshooting](#10-troubleshooting)
 - [AI-assisted development](#ai-assisted-development)
 - [References](#references)
 - [Version history](#version-history)
@@ -89,20 +93,132 @@ Communication is unidirectional. A successful Android API call does not establis
 
 ## Build and installation
 
-Requirements: JDK 17, Android SDK 35, Android Gradle Plugin 8.7.3 and Gradle 8.9. The prototype targets Android SDK 28. A Gradle wrapper is not yet included.
+This guide starts with a computer that has no Android development tools installed. The application is distributed as source code; there is no prebuilt APK provided here.
 
-Open the repository in VS Code or Android Studio. With Java, Gradle and the Android SDK configured, build from the repository root:
+### 1. Check the hardware requirements
 
-```powershell
+- A Windows, macOS or Linux computer with an internet connection.
+- An Android phone running Android 6.0 (API 23) or later, with a built-in infrared transmitter accessible through Android's ConsumerIrManager API.
+- A USB cable that supports data transfer.
+- A compatible PixMob wristband with working batteries.
+
+The Redmi 15 4G and PixMob X2 Gen 3 have been tested. Other phones and wristband generations may behave differently. An Android emulator cannot substitute for a physical infrared transmitter.
+
+### 2. Install Android Studio
+
+1. Download [Android Studio](https://developer.android.com/studio) for your operating system.
+2. Run the installer and retain the standard Android SDK components.
+3. Launch Android Studio and complete its initial setup wizard using the Standard configuration.
+4. Accept the SDK licenses and allow the required components to download.
+
+Android Studio includes a Java runtime. You do not normally need to install Java separately for the IDE workflow.
+
+### 3. Install the Android SDK components
+
+Open **SDK Manager** from the welcome screen (More Actions) or from **Tools > SDK Manager** in an open project.
+
+- Under **SDK Platforms**, install **Android 15 (API Level 35)**.
+- Under **SDK Tools**, install **Android SDK Platform-Tools** and **Android SDK Build-Tools**. Enable Show Package Details and select Build-Tools 34.0.0 if requested by the build.
+- On Windows, install an appropriate USB driver if your phone is not recognized. See [OEM USB drivers](https://developer.android.com/studio/run/oem-usb).
+
+Apply the changes and accept the licenses. An emulator and system image are not required.
+
+### 4. Download the source code
+
+Open the [PixMob-Android repository](https://github.com/hoverbeek/PixMob-Android). Select the main branch for the merged version, then choose **Code > Download ZIP**. Extract the ZIP into a normal writable folder.
+
+Alternatively, if [Git](https://git-scm.com/downloads) is installed:
+
+```sh
+git clone https://github.com/hoverbeek/PixMob-Android.git
+cd PixMob-Android
+```
+
+To test an experimental version, select its feature branch before downloading the ZIP, or check out that branch with Git.
+
+### 5. Configure Gradle and open the project
+
+The project uses Android Gradle Plugin 8.7.3, Gradle 8.9, Java 17 and compile SDK 35. A Gradle wrapper is not currently included.
+
+1. Download the [Gradle 8.9 binary distribution](https://services.gradle.org/distributions/gradle-8.9-bin.zip) and extract it to a permanent folder.
+2. In Android Studio, choose **Open** and select the extracted project root (the folder containing settings.gradle and build.gradle), not the app subfolder.
+3. Open **Settings/Preferences > Build, Execution, Deployment > Build Tools > Gradle**. Select the local Gradle 8.9 installation as the Gradle distribution if needed. Set Gradle JDK to JDK 17; if unavailable, use the IDE's Download JDK option or install [Eclipse Temurin 17](https://adoptium.net/temurin/releases/?version=17).
+4. Sync the project with Gradle and wait for dependencies to download. Accept any required SDK licenses. Do not automatically upgrade the Android Gradle Plugin or Gradle version just to build this prototype.
+
+Menu names may differ slightly between Android Studio versions. If the IDE cannot sync a project without a wrapper, use the command-line build below, or run the installed Gradle 8.9 executable with the task `wrapper --gradle-version 8.9` from the project root and reopen the project. This generates local wrapper files.
+
+### 6. Enable USB debugging on the phone
+
+On the Redmi (HyperOS):
+
+1. Open **Settings > About phone**.
+2. Tap the OS version several times (typically seven) until developer mode is enabled.
+3. Open **Settings > Additional settings > Developer options**.
+4. Enable **USB debugging**.
+5. Connect the unlocked phone to the computer with the USB data cable.
+6. Accept the **Allow USB debugging?** prompt on the phone.
+
+On other Android devices, developer mode is usually enabled by tapping **Build number** seven times under About phone. Menu names vary by manufacturer. Some Xiaomi devices also require **Install via USB** in Developer options if deployment is blocked.
+
+### 7. Build and install using Android Studio
+
+Select the **app** run configuration and your physical phone in the device selector at the top of Android Studio. Click the green **Run** button (or choose Run > Run 'app').
+
+Android Studio builds the debug APK, installs it on the phone and launches the application. No Google Play account or release signing key is needed for this debug build.
+
+### 8. Test the wristband
+
+- Check that the application reports **IR emitter: true** and that 38 kHz is supported.
+- Aim the phone's infrared transmitter at the wristband from approximately 10–30 cm away; move closer if needed.
+- Disable timed mode initially and try Red, Green, Blue and White.
+- Try timed mode with a short duration and a 100 ms delay for continuous illumination on the tested hardware.
+- Use Stop repeating to end transmission. This is not a dedicated wristband OFF command.
+
+### 9. Alternative: build and install from the command line
+
+Install [JDK 17](https://adoptium.net/temurin/releases/?version=17), [Gradle 8.9](https://services.gradle.org/distributions/gradle-8.9-bin.zip) and the SDK components described above. Set JAVA_HOME to the JDK directory and ANDROID_HOME to the SDK directory shown in SDK Manager. Add the Java bin, Gradle bin and Android SDK platform-tools directories to PATH. On macOS/Linux, configure these variables in your shell rather than Windows environment settings.
+
+Open a terminal in the project root and verify the installation:
+
+```sh
+java -version
+gradle -v
+adb version
 gradle assembleDebug
 ```
 
-Enable USB debugging on the Redmi and connect it to the computer. Install and monitor the application using ADB:
+The generated APK is located at:
 
-```powershell
-adb install -r app\build\outputs\apk\debug\app-debug.apk
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+Connect and authorize the phone, then run:
+
+```sh
+adb devices -l
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -n com.pixmob.controller/.MainActivity
 adb logcat -s PixMob
 ```
+
+If multiple devices are connected, use `adb -s SERIAL` instead of `adb` for each device-specific command, replacing SERIAL with the desired device ID. Press Ctrl+C to stop logcat.
+
+### 10. Troubleshooting
+
+| Problem | Suggested solution |
+| --- | --- |
+| SDK location not found | Set ANDROID_HOME or configure the SDK location in Android Studio. |
+| Gradle sync fails | Verify Gradle 8.9, JDK 17, internet access and SDK licenses. |
+| Phone not listed | Try another data cable or USB port, unlock the phone and check USB debugging and drivers. |
+| ADB reports unauthorized | Accept the USB debugging prompt on the phone. |
+| Installation blocked | Check the phone's USB installation settings. |
+| IR emitter: false | Verify the phone has a compatible built-in IR transmitter; software cannot add missing hardware. |
+| Wristband does not respond | Move closer, aim directly at the receiver, check batteries and try a known preset. |
+
+For additional help, see the official [Android Studio installation guide](https://developer.android.com/studio/install) and [Run apps on a hardware device](https://developer.android.com/studio/run/device).
+
+After testing, USB debugging can be disabled again.
 
 ## AI-assisted development
 
