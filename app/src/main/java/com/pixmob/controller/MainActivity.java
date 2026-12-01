@@ -38,7 +38,7 @@ public class MainActivity extends Activity {
         scroll.addView(root);
         setContentView(scroll);
         TextView title = new TextView(this);
-        title.setText("PixMob Controller v0.4");
+        title.setText("PixMob Controller v0.5");
         title.setTextSize(26);
         root.addView(title);
         boolean ready = ir != null && ir.hasIrEmitter();
@@ -76,6 +76,7 @@ public class MainActivity extends Activity {
             b.setOnClickListener(v->send(names[index],DATA[index]));
             root.addView(b);
         }
+        addPalette(root,ready);
         addExplorer(root,ready,names);
         Button stop=new Button(this);
         stop.setText("Stop repeating");
@@ -96,6 +97,59 @@ public class MainActivity extends Activity {
         root.addView(log);
     }
 
+
+
+    // Approximate display swatches, not measured LED intensities.
+    // Additional packets from Dani Weidman, PixMob_main.ir (MIT; see THIRD_PARTY_LICENSES.md).
+    private static class PaletteColor {
+        final String name; final int rgb; final int[] pulses;
+        PaletteColor(String name,int rgb,int[] pulses){this.name=name;this.rgb=rgb;this.pulses=pulses;}
+    }
+    private void addPalette(LinearLayout root,boolean ready){
+        PaletteColor[] palette={
+        new PaletteColor("Red",Color.RED,decode(DATA[0],false)),
+        new PaletteColor("Green",Color.GREEN,decode(DATA[1],false)),
+        new PaletteColor("Blue",Color.BLUE,decode(DATA[2],false)),
+        new PaletteColor("White",Color.WHITE,decode(DATA[3],false)),
+        new PaletteColor("Light green",0xff80ff80,new int[]{700,700,700,700,1400,1400,1400,2800,700,1400,700,1400,700,1400,700,700,700,1400,700,2100,700,1400,700,1400,700,50000}),
+        new PaletteColor("Yellow green",0xffaaff00,new int[]{700,700,700,700,1400,1400,1400,2800,700,2100,700,700,700,1400,700,1400,700,700,700,2100,1400,2800,700,50000}),
+        new PaletteColor("Light blue",0xff80bfff,new int[]{700,700,700,2100,1400,700,700,2800,700,1400,700,700,700,1400,700,700,700,700,700,700,700,700,1400,1400,700,2100,700,50000}),
+        new PaletteColor("Magenta",0xffff00ff,new int[]{700,700,700,700,1400,1400,1400,2800,700,2100,1400,2100,700,700,700,700,1400,2100,700,700,700,2100,700,50000}),
+        new PaletteColor("Yellow",0xffffff00,new int[]{1400,1400,700,700,700,700,1400,2800,700,2100,700,700,700,1400,700,1400,1400,2800,1400,2800,700,50000}),
+        new PaletteColor("Pink",0xffff69b4,new int[]{700,700,700,2100,1400,700,700,2800,700,1400,700,700,700,2800,1400,1400,700,2100,700,700,700,2100,700,50000}),
+        new PaletteColor("Orange",0xffff8000,new int[]{700,700,700,700,1400,1400,1400,2800,700,2100,700,700,700,1400,700,700,700,1400,700,2100,1400,2800,700,50000}),
+        new PaletteColor("Whitish",0xffffeeee,new int[]{700,700,700,2100,1400,700,700,2800,700,1400,700,700,700,2800,1400,1400,700,2100,700,1400,700,1400,700,50000}),
+        new PaletteColor("Turquoise",0xff00ffcc,new int[]{700,700,700,700,1400,1400,1400,2800,700,1400,700,700,1400,1400,700,1400,1400,2800,700,700,700,2100,700,50000})
+        };
+        TextView heading=new TextView(this);heading.setText("RGB color selector (experimental)");heading.setTextSize(22);root.addView(heading);
+        TextView note=new TextView(this);note.setText("Select requested RGB; the nearest known palette command is transmitted only when you press Send. Swatches are approximate, not calibrated. Black/OFF is not supported.");root.addView(note);
+        int[] rgb={255,0,0};
+        TextView preview=new TextView(this);preview.setPadding(16,24,16,24);root.addView(preview);
+        TextView match=new TextView(this);root.addView(match);
+        PaletteColor[] selected={palette[0]};
+        Runnable refresh=()->{
+            int target=Color.rgb(rgb[0],rgb[1],rgb[2]);
+            preview.setBackgroundColor(target);
+            preview.setTextColor(rgb[0]*299+rgb[1]*587+rgb[2]*114>128000?Color.BLACK:Color.WHITE);
+            preview.setText(String.format(Locale.US,"Requested #%02X%02X%02X",rgb[0],rgb[1],rgb[2]));
+            long best=Long.MAX_VALUE;
+            for(PaletteColor p:palette){
+                long dr=rgb[0]-Color.red(p.rgb),dg=rgb[1]-Color.green(p.rgb),db=rgb[2]-Color.blue(p.rgb);
+                long distance=dr*dr+dg*dg+db*db;
+                if(distance<best){best=distance;selected[0]=p;}
+            }
+            match.setText(rgb[0]+rgb[1]+rgb[2]==0?"Black/OFF not supported":"Nearest known command: "+selected[0].name);
+        };
+        String[] channels={"Red","Green","Blue"};
+        for(int i=0;i<3;i++){final int index=i;addSlider(root,channels[i],0,255,1,rgb[i],"",v->{rgb[index]=v;refresh.run();});}
+        refresh.run();
+        Button send=new Button(this);send.setText("Send nearest color");send.setEnabled(ready);root.addView(send);
+        send.setOnClickListener(v->{if(rgb[0]+rgb[1]+rgb[2]==0){Toast.makeText(this,"OFF not supported",Toast.LENGTH_SHORT).show();return;}PaletteColor p=selected[0];sendPulses(p.name,p.pulses,38000);});
+        Spinner choices=new Spinner(this);String[] names=new String[palette.length];for(int i=0;i<names.length;i++)names[i]=palette[i].name;
+        choices.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,names));root.addView(choices);
+        Button direct=new Button(this);direct.setText("Send selected palette color");direct.setEnabled(ready);root.addView(direct);
+        direct.setOnClickListener(v->{PaletteColor p=palette[choices.getSelectedItemPosition()];sendPulses(p.name,p.pulses,38000);});
+    }
 
     private int[] decode(String data,boolean raw){
         String[] words=data.trim().split("[\\s,]+");
