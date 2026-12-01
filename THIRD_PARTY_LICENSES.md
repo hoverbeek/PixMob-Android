@@ -1,6 +1,6 @@
 # Third-party timing data
 
-Source: https://github.com/danielweidman/flipper-pixmob-ir-codes/blob/8922ad68f74717e0907bea5bbef6a05085104dae/PixMob_main.ir (source blob SHA: 8922ad68f74717e0907bea5bbef6a05085104dae; current file: https://github.com/danielweidman/flipper-pixmob-ir-codes/blob/main/PixMob_main.ir)
+Source (blob SHA: 8922ad68f74717e0907bea5bbef6a05085104dae; current file: https://github.com/danielweidman/flipper-pixmob-ir-codes/blob/main/PixMob_main.ir)
 
 MIT License
 
