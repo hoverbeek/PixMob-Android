@@ -22,6 +22,7 @@ That question was the starting point for this project.
 - [About the project](#about-the-project)
 - [Hardware](#hardware)
 - [Hardware validation](#hardware-validation)
+  - [Video demonstration](#video-demonstration)
 - [Architecture and features](#architecture-and-features)
 - [Build and installation](#build-and-installation)
   - [Install Android Studio](#2-install-android-studio)
@@ -75,6 +76,14 @@ On November 30, 2026, the application successfully controlled two PixMob X2 Gen 
 | ![Blue](images/Blue.jpg) | ![White](images/White.jpg) |
 
 *Photographs by the author, showing both wristbands responding to the color commands.*
+
+### Video demonstration
+
+A real-world demonstration of PixMob Controller v0.5 controlling the wristbands using the Redmi 15's built-in infrared transmitter.
+
+[Watch the v0.5 demonstration (MP4, 7.2 MB)](videos/PixMob-Demo-v0.5.mp4)
+
+*Video filmed by the author's girlfriend.*
 
 ### Known issue
 
