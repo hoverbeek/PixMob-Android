@@ -106,6 +106,8 @@ The Redmi 15 4G and PixMob X2 Gen 3 have been tested. Other phones and wristband
 
 For other potentially suitable smartphones, see Wikipedia's [list of mobile phones with an infrared transmitter](https://en.wikipedia.org/wiki/Category:Mobile_phones_with_infrared_transmitter). Inclusion in this list does not guarantee compatibility with Android's ConsumerIrManager API or this application.
 
+**iPhone compatibility:** iPhones do not have a general-purpose infrared transmitter accessible to apps, so direct wristband control is not supported. An external infrared transmitter and a separate iOS-compatible implementation would be required.
+
 ### 2. Install Android Studio
 
 1. Download [Android Studio](https://developer.android.com/studio) for your operating system.
