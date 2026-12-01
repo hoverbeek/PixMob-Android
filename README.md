@@ -12,7 +12,7 @@ Could I control the wristband myself using an Android smartphone equipped with a
 
 That question was the starting point for this project.
 
-![PixMob wristbands at the Muse concert](PixMobMuseConcertAmsterdam29112026.jpg)
+![PixMob wristbands at the Muse concert](images/PixMobMuseConcertAmsterdam29112026.jpg)
 
 *PixMob LED wristbands illuminating the audience during the Muse concert in Amsterdam, November 29, 2026. Photograph by the author.*
 
@@ -70,9 +70,9 @@ On November 30, 2026, the application successfully controlled two PixMob X2 Gen 
 
 | Red | Green |
 | --- | --- |
-| ![Red](Red.jpg) | ![Green](Green.jpg) |
+| ![Red](images/Red.jpg) | ![Green](images/Green.jpg) |
 | **Blue** | **White** |
-| ![Blue](Blue.jpg) | ![White](White.jpg) |
+| ![Blue](images/Blue.jpg) | ![White](images/White.jpg) |
 
 *Photographs by the author, showing both wristbands responding to the color commands.*
 
