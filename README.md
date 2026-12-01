@@ -34,6 +34,7 @@ That question was the starting point for this project.
   - [0.1 — Initial infrared proof of concept](#01--initial-infrared-proof-of-concept)
   - [0.2 — Photo mode](#02--photo-mode)
   - [0.3 — Transmission diagnostics](#03--transmission-diagnostics)
+  - [0.4 — Protocol explorer](#04--protocol-explorer)
 - [Proposed future versions](#proposed-future-versions)
 
 ## About the project
@@ -294,11 +295,26 @@ Version branches: [feature/v0.1-ir-proof-of-concept](https://github.com/hoverbee
 5. Compare observations with logcat. Stop if responsiveness fails; do not repeatedly stress the hardware.
 
 ```powershell
-adb logcat -c
 adb logcat -v threadtime -s PixMob | Tee-Object -FilePath pixmob-v03.txt
 ```
 
-**Status:** Implemented on [feature/v0.3-transmission-diagnostics](https://github.com/hoverbeek/PixMob-Android/tree/feature/v0.3-transmission-diagnostics); compilation and physical testing pending.
+**Status:** Implemented on [feature/v0.3-transmission-diagnostics](https://github.com/hoverbeek/PixMob-Android/tree/feature/v0.3-transmission-diagnostics); compiled and hardware tested. Merged into main.
+
+#### Hardware results
+
+At 100 ms delay, four complete 10-second tests returned 55 calls per color, 220 total, without API errors. Both wristbands remained visibly continuously illuminated. At 150 ms and higher tested delays, all four colors visibly flashed. The illumination timeout is not yet measured directly. Moving the wristbands closer restored responsiveness during earlier testing without battery resets.
+
+### 0.4 — Protocol explorer
+
+- Editable hexadecimal timing words (Pronto divisor 006D, without header) and raw microsecond durations.
+- Preset loading, HEX-to-raw conversion and adjustable carrier for custom commands.
+- Local named command storage and copy/paste JSON import/export.
+- Delay slider 0–2,000 ms in 5 ms increments, default 100 ms.
+- Original preset packets and diagnostics retained.
+
+**Status:** Implemented; compilation and hardware validation pending.
+
+Test presets first, then load Red in the explorer and transmit at 38 kHz. Convert to raw and repeat. Save, reload and import the JSON. Test 110–125 ms delays to investigate the illumination threshold. Use short tests for unvalidated commands and very short delays.
 
 ## Proposed future versions
 
@@ -306,19 +322,12 @@ The roadmap prioritizes reliable infrared communication and protocol research be
 
 | Version | Proposed feature | Objective |
 | --- | --- | --- |
-| 0.4 | Protocol explorer | Discover additional commands |
 | 0.5 | RGB color control | Select arbitrary colors |
 | 0.6 | Brightness and duration | Control intensity and illumination time |
 | 0.7 | Lighting effects | Fading, pulsing and flashing |
 | 0.8 | Sequence editor | Create programmable light shows |
 | 0.9 | Music synchronization | Synchronize wristbands to music |
 | 1.0 | Stable release | Polished, documented Android application |
-
-### 0.4 — Protocol explorer
-
-- Hexadecimal command editor and raw pulse timing editor.
-- Adjustable carrier frequency, saved commands and detailed packet logging.
-- JSON-based command definitions to allow experiments without recompiling the application.
 
 ### 0.5 — RGB color control
 
