@@ -85,7 +85,7 @@ https://github.com/user-attachments/assets/eb7ddc6b-bc73-4002-9927-b58e138fc03c
 
 [Download the original MP4](videos/PixMob-Demo-v0.5.mp4)
 
-*Video filmed by the author's girlfriend.*
+*Video filmed by Mysc.*
 
 ### Known issue
 
