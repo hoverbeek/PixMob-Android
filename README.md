@@ -81,7 +81,9 @@ On November 30, 2026, the application successfully controlled two PixMob X2 Gen 
 
 A real-world demonstration of PixMob Controller v0.5 controlling the wristbands using the Redmi 15's built-in infrared transmitter.
 
-[Watch the v0.5 demonstration (MP4, 7.2 MB)](videos/PixMob-Demo-v0.5.mp4)
+https://github.com/user-attachments/assets/eb7ddc6b-bc73-4002-9927-b58e138fc03c
+
+[Download the original MP4](videos/PixMob-Demo-v0.5.mp4)
 
 *Video filmed by the author's girlfriend.*
 
