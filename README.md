@@ -104,6 +104,8 @@ This guide starts with a computer that has no Android development tools installe
 
 The Redmi 15 4G and PixMob X2 Gen 3 have been tested. Other phones and wristband generations may behave differently. An Android emulator cannot substitute for a physical infrared transmitter.
 
+For other potentially suitable smartphones, see Wikipedia's [list of mobile phones with an infrared transmitter](https://en.wikipedia.org/wiki/Category:Mobile_phones_with_infrared_transmitter). Inclusion in this list does not guarantee compatibility with Android's ConsumerIrManager API or this application.
+
 ### 2. Install Android Studio
 
 1. Download [Android Studio](https://developer.android.com/studio) for your operating system.
