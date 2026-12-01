@@ -35,6 +35,7 @@ That question was the starting point for this project.
   - [0.2 — Photo mode](#02--photo-mode)
   - [0.3 — Transmission diagnostics](#03--transmission-diagnostics)
   - [0.4 — Protocol explorer](#04--protocol-explorer)
+  - [0.5 — RGB color control](#05--rgb-color-control)
 - [Proposed future versions](#proposed-future-versions)
 
 ## About the project
@@ -318,22 +319,29 @@ At 100 ms delay, four complete 10-second tests returned 55 calls per color, 220 
 
 Test presets first, then load Red in the explorer and transmit at 38 kHz. Convert to raw and repeat. Save, reload and import the JSON. Test 110–125 ms delays to investigate the illumination threshold. Use short tests for unvalidated commands and very short delays.
 
+### 0.5 — RGB color control
+
+- RGB sliders (0–255) with requested-color preview and nearest known palette match.
+- Thirteen selectable palette entries: four original presets and nine additional community commands (light green, yellow green, light blue, magenta, yellow, pink, orange, whitish and turquoise).
+- Explicit send buttons; changing sliders does not transmit automatically.
+- Additional timing data from [Dani Weidman's PixMob_main.ir](https://github.com/danielweidman/flipper-pixmob-ir-codes/blob/main/PixMob_main.ir), under MIT; see [third-party license](THIRD_PARTY_LICENSES.md). A 50 ms trailing space is appended to odd-length raw patterns.
+- RGB swatches are approximate labels, not measured LED intensities. Arbitrary RGB encoding and OFF are not implemented.
+
+**Status:** Implemented; compilation and hardware validation pending.
+
+Test the original presets, then each additional palette entry with timed mode disabled. Record observed colors on both wristbands. Test RGB selection and short timed transmissions separately; community packets may have different timing and illumination behavior.
+
 ## Proposed future versions
 
 The roadmap prioritizes reliable infrared communication and protocol research before advanced lighting effects and UI refinement. These are proposed milestones, not implemented features or confirmed hardware capabilities.
 
 | Version | Proposed feature | Objective |
 | --- | --- | --- |
-| 0.5 | RGB color control | Select arbitrary colors |
 | 0.6 | Brightness and duration | Control intensity and illumination time |
 | 0.7 | Lighting effects | Fading, pulsing and flashing |
 | 0.8 | Sequence editor | Create programmable light shows |
 | 0.9 | Music synchronization | Synchronize wristbands to music |
 | 1.0 | Stable release | Polished, documented Android application |
-
-### 0.5 — RGB color control
-
-Investigate the protocol's color encoding and supported color resolution. Provide RGB sliders and a color preview if arbitrary color selection is supported.
 
 ### Further research
 
