@@ -37,7 +37,7 @@ That question was the starting point for this project.
   - [0.3 — Transmission diagnostics](#03--transmission-diagnostics)
   - [0.4 — Protocol explorer](#04--protocol-explorer)
   - [0.5 — RGB color control](#05--rgb-color-control)
-- [Proposed future versions](#proposed-future-versions)
+- [Todo — v0.6: PixMob music mode via the microphone](#todo--v06-pixmob-music-mode-via-the-microphone)
 
 ## About the project
 
@@ -342,25 +342,15 @@ Test presets first, then load Red in the explorer and transmit at 38 kHz. Conver
 
 Test the original presets, then each additional palette entry with timed mode disabled. Record observed colors on both wristbands. Test RGB selection and short timed transmissions separately; community packets may have different timing and illumination behavior.
 
-## Proposed future versions
+## Todo — v0.6: PixMob music mode via the microphone
 
-The roadmap prioritizes reliable infrared communication and protocol research before advanced lighting effects and UI refinement. These are proposed milestones, not implemented features or confirmed hardware capabilities.
+**Goal:** Make both Muse wristbands flash in time with music playing through a speaker. Spotify or TIDAL runs on a PC or Galaxy Z Fold 5. The Redmi listens through its microphone and sends infrared commands.
 
-| Version | Proposed feature | Objective |
-| --- | --- | --- |
-| 0.6 | Brightness and duration | Control intensity and illumination time |
-| 0.7 | Lighting effects | Fading, pulsing and flashing |
-| 0.8 | Sequence editor | Create programmable light shows |
-| 0.9 | Music synchronization | Synchronize wristbands to music |
-| 1.0 | Stable release | Polished, documented Android application |
+- [ ] **Test IR rhythm.** At 120 BPM, send one short color command every 500 ms (start-to-start) using the existing IR transmission path. Verify that both wristbands flash evenly for 30 seconds.
+- [ ] **Add music mode.** Create a screen with Start, Stop and a detected-beat indicator. Request microphone permission when Start is pressed, and stop listening and transmitting when leaving the mode.
+- [ ] **Detect kicks.** Read short audio blocks using `AudioRecord`, filter for low frequencies and detect sudden increases in bass energy. Use an adaptive volume threshold and a short refractory period to prevent duplicate detections.
+- [ ] **Map each detection to one flash.** Start with one existing color. Skip a flash if the previous transmission is still running, rather than queueing delayed flashes.
+- [ ] **Measure latency.** Play an audible metronome and film both wristbands with the sound included. Check whether flash latency is consistent or variable. Add beat prediction only if measurements show that it would help.
+- [ ] **Test with real music.** Start with a track with a clear kick drum, then try Muse's *Hysteria*. Record missed beats, duplicate flashes and occasions when the bass guitar triggers a flash. Adjust sensitivity accordingly.
 
-### Further research
-
-- Independent control of the two RGB LEDs inside each wristband.
-- Individual wristband and group addressing.
-- Native fade and transition commands.
-- Persistent illumination and explicit OFF commands.
-- Synchronization of multiple wristbands.
-- Reproduction of concert-style lighting effects.
-
-The feasibility of these features depends on protocol research and physical hardware validation. Version development will take place in descriptive feature branches, with merging into main after successful testing and approval.
+**Acceptance criteria:** Both wristbands visibly flash in time with a metronome and a track with a clear kick drum. Stop terminates both microphone capture and infrared transmission.
