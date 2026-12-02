@@ -346,11 +346,22 @@ Test the original presets, then each additional palette entry with timed mode di
 
 **Goal:** Make both Muse wristbands flash in time with music playing through a speaker. Spotify or TIDAL runs on a PC or Galaxy Z Fold 5. The Redmi listens through its microphone and sends infrared commands.
 
-- [ ] **Test IR rhythm.** At 120 BPM, send one short color command every 500 ms (start-to-start) using the existing IR transmission path. Verify that both wristbands flash evenly for 30 seconds.
-- [ ] **Add music mode.** Create a screen with Start, Stop and a detected-beat indicator. Request microphone permission when Start is pressed, and stop listening and transmitting when leaving the mode.
-- [ ] **Detect kicks.** Read short audio blocks using `AudioRecord`, filter for low frequencies and detect sudden increases in bass energy. Use an adaptive volume threshold and a short refractory period to prevent duplicate detections.
-- [ ] **Map each detection to one flash.** Start with one existing color. Skip a flash if the previous transmission is still running, rather than queueing delayed flashes.
-- [ ] **Measure latency.** Play an audible metronome and film both wristbands with the sound included. Check whether flash latency is consistent or variable. Add beat prediction only if measurements show that it would help.
-- [ ] **Test with real music.** Start with a track with a clear kick drum, then try Muse's *Hysteria*. Record missed beats, duplicate flashes and occasions when the bass guitar triggers a flash. Adjust sensitivity accordingly.
+- [ ] **0.6.1 — Metronome mode. Test IR rhythm.** At 120 BPM, send one short color command every 500 ms (start-to-start) using the existing IR transmission path. Verify that both wristbands flash evenly for 30 seconds.
+- [ ] **0.6.2 — Microphone and music mode UI.** Create a screen with Start, Stop and a detected-beat indicator. Request microphone permission when Start is pressed, and stop listening and transmitting when leaving the mode.
+- [ ] **0.6.3 — Kick detection.** Read short audio blocks using `AudioRecord`, filter for low frequencies and detect sudden increases in bass energy. Use an adaptive volume threshold and a short refractory period to prevent duplicate detections.
+- [ ] **0.6.4 — Beat-triggered IR transmission.** Start with one existing color. Skip a flash if the previous transmission is still running, rather than queueing delayed flashes.
+- [ ] **0.6.5 — Latency measurement.** Play an audible metronome and film both wristbands with the sound included. Check whether flash latency is consistent or variable. Add beat prediction only if measurements show that it would help.
+- [ ] **0.6.6 — Music testing and tuning.** Start with a track with a clear kick drum, then try Muse's *Hysteria*. Record missed beats, duplicate flashes and occasions when the bass guitar triggers a flash. Adjust sensitivity accordingly.
+
+- [ ] **0.6.7 — Multicolor music effects.** After validating the single-color mode, add optional color changes on detected beats.
+
+### 0.6.1 — Metronome mode details
+
+- Adjustable tempo: 60–200 BPM, default 120.
+- Select a color from the existing palette.
+- Start and Stop controls, visual beat indicator and sent/missed beat counters.
+- Schedule transmissions against a monotonic clock independently of IR API duration; skip missed deadlines rather than queueing late flashes.
+- Log scheduled and actual transmission times.
+- Acceptance test: 60 evenly spaced flashes over 30 seconds at 120 BPM, on both wristbands.
 
 **Acceptance criteria:** Both wristbands visibly flash in time with a metronome and a track with a clear kick drum. Stop terminates both microphone capture and infrared transmission.
